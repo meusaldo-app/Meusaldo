@@ -134,7 +134,16 @@ button{cursor:pointer}
    <b id="budgetRemaining">—</b>
   </div>
   <p id="budgetMsg" class="small muted"></p>
- </section>    <section class="card">
+ </section>
+
+ <section class="card">
+  <b>Comparação com o mês anterior</b>
+  <div class="grid" style="margin-top:15px">
+   <div><div class="muted">Receitas</div><b id="incomeCompare" class="green">—</b><div id="incomeCompareText" class="muted small"></div></div>
+   <div><div class="muted">Despesas</div><b id="expenseCompare" class="red">—</b><div id="expenseCompareText" class="muted small"></div></div>
+  </div>
+ </section>
+    <section class="card">
       <b>Últimos 6 meses</b>
       <canvas id="chart" height="180"></canvas>
     </section>
@@ -239,14 +248,6 @@ button{cursor:pointer}
           ? 'Atenção: você está perto do limite.'
           : 'Você está dentro do limite planejado.';
     }
-
- <section class="card">
-  <b>Comparação com o mês anterior</b>
-  <div class="grid" style="margin-top:15px">
-   <div><div class="muted">Receitas</div><b id="incomeCompare" class="green">—</b><div id="incomeCompareText" class="muted small"></div></div>
-   <div><div class="muted">Despesas</div><b id="expenseCompare" class="red">—</b><div id="expenseCompareText" class="muted small"></div></div>
-  </div>
- </section>
     function setMessage(id, message){
       const element = $(id);
       if(element) element.textContent = message;
