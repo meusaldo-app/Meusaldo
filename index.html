@@ -314,4 +314,131 @@ $('form').onsubmit=async e=>{
  const amount=Number($('amount').value),description=$('description').value.trim();
  if(!Number.isFinite(amount)||amount<=0||!description){$('formMsg').textContent='Confira o valor e a descrição.';return;}
  const record={user_id:user.id,type:$('type').value,amount,description,category:$('category').value,date:$('date').value};
- const button=$('form').querySelector('button[type="submit
+ 
+button.disabled=true;
+$('formMsg').textContent='Salvando...';
+
+try{
+  const {error}=await sb.from('transactions').insert(record);
+  if(error)throw error;
+
+  $('modal').classList.add('hidden');
+  $('form').reset();
+  await loadRows();
+  msg('Movimentação salva!','success');
+}catch(error){
+  $('formMsg').textContent='Erro ao salvar: '+error.message;
+}finally{
+  button.disabled=false;
+}
+};
+
+document.addEventListener('click',async e=>{
+  const del=e.target.closest('[data-delete]');
+  if(del){
+    if(!confirm('Deseja excluir esta movimentação?'))return;
+    const {error}=await sb.from('transactions').delete()
+      .eq('id',del.dataset.delete).eq('user_id',user.id);
+    if(error){msg(error.message,'error');return;}
+    await loadRows();
+  }
+
+  const tab=e.target.closest('[data-page]');
+  if(tab){
+    const page=tab.dataset.page;
+    document.querySelectorAll('[data-page]').forEach(t=>t.classList.toggle('active',t===tab));
+    ['home','history','goals'].forEach(id=>$(id).classList.toggle('hidden',id!==page));
+    if(page==='goals')loadGoals();
+  }
+
+  const go=e.target.closest('[data-goto]');
+  if(go)document.querySelector(`[data-page="${go.dataset.goto}"]`)?.click();
+});
+
+$('saveBudget').onclick=()=>{
+  const value=Number($('budget').value),month=$('month').value;
+  if(!month||!Number.isFinite(value)||value<=0){
+    msg('Informe um limite válido.','error');return;
+  }
+  localStorage.setItem('meusaldo_budget_'+user.id+'_'+month,String(value));
+  render();
+};
+
+$('addGoal').onclick=()=>{
+  $('goalForm').reset();
+  $('goalSaved').value='0';
+  $('goalModal').classList.remove('hidden');
+};
+
+$('closeGoal').onclick=()=>$('goalModal').classList.add('hidden');
+
+$('goalModal').onclick=e=>{
+  if(e.target===$('goalModal'))$('goalModal').classList.add('hidden');
+};
+
+$('goalForm').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('goalName').value.trim();
+  const target=Number($('goalTarget').value);
+  const saved=Number($('goalSaved').value||0);
+
+  if(!name||target<=0||saved<0){
+    $('goalMsg').textContent='Confira os dados da meta.';
+    return;
+  }
+
+  const record={
+    user_id:user.id,name,
+    target_amount:target,
+    saved_amount:saved,
+    target_date:$('goalDate').value||null
+  };
+
+  try{
+    const {error}=await sb.from('goals').insert(record);
+    if(error)throw error;
+    $('goalModal').classList.add('hidden');
+    await loadGoals();
+    msg('Meta criada!','success');
+  }catch(error){
+    $('goalMsg').textContent='Erro: '+error.message;
+  }
+};
+
+$('goalList').onclick=async e=>{
+  const add=e.target.closest('[data-goal-add]');
+  const del=e.target.closest('[data-goal-delete]');
+
+  if(add){
+    const goal=goals.find(g=>String(g.id)===add.dataset.goalAdd);
+    if(!goal)return;
+    const value=prompt('Quanto deseja adicionar à meta?');
+    if(value===null)return;
+    const amount=Number(value.replace(',','.'));
+    if(!Number.isFinite(amount)||amount<=0)return;
+
+    const {error}=await sb.from('goals')
+      .update({saved_amount:Number(goal.saved_amount||0)+amount})
+      .eq('id',goal.id).eq('user_id',user.id);
+
+    if(error){msg(error.message,'error');return;}
+    await loadGoals();
+  }
+
+  if(del){
+    if(!confirm('Deseja excluir esta meta?'))return;
+    const {error}=await sb.from('goals').delete()
+      .eq('id',del.dataset.goalDelete).eq('user_id',user.id);
+    if(error){msg(error.message,'error');return;}
+    await loadGoals();
+  }
+};
+
+$('month').value=monthNow();
+$('month').onchange=render;
+$('search').oninput=filterList;
+$('type').onchange=categoriesForType;
+categoriesForType();
+</script>
+</body>
+</html>
