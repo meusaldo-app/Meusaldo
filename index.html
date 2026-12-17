@@ -530,4 +530,206 @@ $('add').onclick=()=>{
  $('modal').classList.remove('hidden');
 };
 
-$('close').onclick=()=>$('modal').classL
+$('close').onclick=()=>$('modal').classList.add('hidden');
+
+$('modal').onclick=e=>{
+ if(e.target===$('modal'))$('modal').classList.add('hidden');
+};
+
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ if(!user||!sb)return;
+
+ const amount=Number($('amount').value);
+ const description=$('description').value.trim();
+
+ if(amount<=0||!description){
+  $('formMsg').textContent='Preencha os campos corretamente.';
+  return;
+ }
+
+ const button=$('form').querySelector('button[type="submit"]');
+ const record={
+  user_id:user.id,
+  type:$('type').value,
+  amount,
+  description,
+  category:$('category').value,
+  date:$('date').value
+ };
+
+ button.disabled=true;
+ $('formMsg').textContent='Salvando...';
+
+ const {error}=await sb.from('transactions').insert(record);
+
+ button.disabled=false;
+
+ if(error){
+  $('formMsg').textContent='Erro: '+error.message;
+  return;
+ }
+
+ $('form').reset();
+ $('modal').classList.add('hidden');
+ await loadRows();
+ msg('Movimentação salva!','success');
+};
+
+document.addEventListener('click',async e=>{
+ const del=e.target.closest('[data-delete]');
+ if(del){
+  if(!confirm('Excluir esta movimentação?'))return;
+
+  const {error}=await sb.from('transactions')
+   .delete().eq('id',del.dataset.delete);
+
+  if(error){msg('Erro ao excluir: '+error.message,'error');return;}
+  await loadRows();
+  msg('Movimentação excluída!','success');
+ }
+
+ const addGoal=e.target.closest('[data-goal-add]');
+ if(addGoal){
+  const goal=goals.find(g=>String(g.id)===addGoal.dataset.goalAdd);
+  if(!goal)return;
+
+  const value=Number(prompt('Quanto deseja guardar nesta meta?'));
+  if(!Number.isFinite(value)||value<=0)return;
+
+  const {error}=await sb.from('goals')
+   .update({saved_amount:Number(goal.saved_amount)+value})
+   .eq('id',goal.id);
+
+  if(error){msg('Erro: '+error.message,'error');return;}
+  await loadGoals();
+  msg('Valor adicionado à meta!','success');
+ }
+
+ const delGoal=e.target.closest('[data-goal-delete]');
+ if(delGoal){
+  if(!confirm('Excluir esta meta?'))return;
+
+  const {error}=await sb.from('goals')
+   .delete().eq('id',delGoal.dataset.goalDelete);
+
+  if(error){msg('Erro: '+error.message,'error');return;}
+  await loadGoals();
+  msg('Meta excluída!','success');
+ }
+});
+
+$('addGoal').onclick=()=>{
+ $('goalForm').reset();
+ $('goalSaved').value='0';
+ $('goalMsg').textContent='';
+ $('goalModal').classList.remove('hidden');
+};
+
+$('closeGoal').onclick=()=>$('goalModal').classList.add('hidden');
+
+$('goalModal').onclick=e=>{
+ if(e.target===$('goalModal'))$('goalModal').classList.add('hidden');
+};
+
+$('goalForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(!user||!sb)return;
+
+ const name=$('goalName').value.trim();
+ const target=Number($('goalTarget').value);
+ const saved=Number($('goalSaved').value||0);
+ const targetDate=$('goalDate').value||null;
+
+ if(!name||target<=0||saved<0){
+  $('goalMsg').textContent='Confira os valores informados.';
+  return;
+ }
+
+ const button=$('goalForm').querySelector('button[type="submit"]');
+ button.disabled=true;
+ $('goalMsg').textContent='Salvando...';
+
+ const {error}=await sb.from('goals').insert({
+  user_id:user.id,
+  name,
+  target_amount:target,
+  saved_amount:saved,
+  target_date:targetDate
+ });
+
+ button.disabled=false;
+
+ if(error){
+  $('goalMsg').textContent='Erro: '+error.message;
+  return;
+ }
+
+ $('goalModal').classList.add('hidden');
+ await loadGoals();
+ msg('Meta criada!','success');
+};
+
+$('saveBudget').onclick=()=>{
+ if(!user)return;
+
+ const value=Number($('budget').value);
+ if(value<0||!Number.isFinite(value)){
+  msg('Informe um limite válido.','error');
+  return;
+ }
+
+ const key='meusaldo_budget_'+user.id+'_'+$('month').value;
+ localStorage.setItem(key,String(value));
+ render();
+ msg('Limite salvo!','success');
+};
+
+document.querySelectorAll('[data-page]').forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  ['home','history','goals'].forEach(page=>{
+   $(page).classList.toggle('hidden',page!==button.dataset.page);
+  });
+
+  if(button.dataset.page==='goals')loadGoals();
+ };
+});
+
+document.querySelectorAll('[data-goto]').forEach(button=>{
+ button.onclick=()=>{
+  document.querySelector('[data-page="history"]').click();
+ };
+});
+
+categoriesForType();
+
+if(configured){
+ try{
+  sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+  sb.auth.onAuthStateChange((_event,session)=>{
+   user=session?.user||null;
+
+   if(user){
+    showApp();
+    loadRows();
+    loadGoals();
+   }else{
+    rows=[];
+    goals=[];
+    showAuth();
+   }
+  });
+ }catch(error){
+  $('setup').classList.remove('hidden');
+  msg('Erro ao conectar: '+error.message,'error');
+ }
+}else{
+ $('setup').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
