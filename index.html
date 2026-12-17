@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -9,27 +10,39 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0c0b11;color:#f8f7fc;font:15px system-ui,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .wrap{max-width:900px;margin:auto;padding:20px}
 .top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top{margin-bottom:22px}.brand{font-size:25px;font-weight:800}
-.purple{color:#b58aff}.card{background:#17151f;border:1px solid #302a3b;border-radius:17px;padding:18px;margin:13px 0}
+.top{margin-bottom:22px}
+.brand{font-size:25px;font-weight:800}
+.purple{color:#b58aff}
+.card{background:#17151f;border:1px solid #302a3b;border-radius:17px;padding:18px;margin:13px 0}
 .hero{background:linear-gradient(125deg,#2b1c43,#171321)}
-.muted{color:#aaa3b5;font-size:13px}.balance{font-size:36px;font-weight:800;margin:8px 0 16px}
+.muted{color:#aaa3b5;font-size:13px}
+.balance{font-size:36px;font-weight:800;margin:8px 0 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{width:100%;background:#100e16;border:1px solid #40374d;border-radius:10px;padding:12px;color:white;margin:6px 0 13px}
 .btn{background:#8b5cf6;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700}
 .btn2{background:#292334;color:#e8dcff;border:1px solid #493b5e;border-radius:10px;padding:10px 13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:#211c2a;color:#c8bfd4;border:0;padding:10px 14px;border-radius:10px}
-.tab.active{background:#49306c;color:white}.hidden{display:none!important}
-.green{color:#6ee7b7}.red{color:#fda4af}.small{font-size:12px}.error{color:#fda4af}.success{color:#86efac}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:#211c2a;color:#c8bfd4;border:0;padding:10px 14px;border-radius:10px}
+.tab.active{background:#49306c;color:white}
+.hidden{display:none!important}
+.green{color:#6ee7b7}
+.red{color:#fda4af}
+.small{font-size:12px}
+.error{color:#fda4af}
+.success{color:#86efac}
 .item{padding:13px 0;border-bottom:1px solid #302a3b;display:flex;justify-content:space-between;gap:10px}
-.item:last-child{border:0}.bar-bg{height:10px;background:#302a3b;border-radius:20px;overflow:hidden;margin-top:9px}
+.item:last-child{border:0}
+.bar-bg{height:10px;background:#302a3b;border-radius:20px;overflow:hidden;margin-top:9px}
 .bar-fill{height:100%;background:#9b70f5;border-radius:20px;transition:width .3s}
 .chart{height:160px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding-top:15px}
 .chart-col{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:4px}
 .chart-bar{width:35%;min-height:2px;border-radius:5px 5px 0 0}
-.chart-income{background:#6ee7b7}.chart-expense{background:#a78bfa}
+.chart-income{background:#6ee7b7}
+.chart-expense{background:#a78bfa}
 .chart-labels{display:flex;justify-content:space-around;color:#aaa3b5;font-size:11px}
 .legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#aaa3b5}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
@@ -39,18 +52,28 @@ button,input,select{font:inherit}button{cursor:pointer}
 .goal-card{background:#17151f;border:1px solid #302a3b;border-radius:15px;padding:16px;margin:12px 0}
 .goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .goal-actions button{font-size:13px}
-@media(max-width:560px){.wrap{padding:14px}.balance{font-size:30px}.card{padding:15px}.grid{gap:8px}}
+@media(max-width:560px){
+ .wrap{padding:14px}
+ .balance{font-size:30px}
+ .card{padding:15px}
+ .grid{gap:8px}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
+
 <header class="top">
- <div><div class="brand">Meu<span class="purple">Saldo</span></div><div class="muted">Seu dinheiro, sob controle.</div></div>
+ <div>
+  <div class="brand">Meu<span class="purple">Saldo</span></div>
+  <div class="muted">Seu dinheiro, sob controle.</div>
+ </div>
  <button id="logout" class="btn2 hidden">Sair</button>
 </header>
 
 <section id="setup" class="card hidden">
- <b>Configuração necessária</b><p class="muted">Verifique a conexão com o Supabase.</p>
+ <b>Configuração necessária</b>
+ <p class="muted">Verifique a conexão com o Supabase.</p>
 </section>
 
 <section id="auth" class="auth card hidden">
@@ -62,7 +85,10 @@ button,input,select{font:inherit}button{cursor:pointer}
  <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
  <button id="authSubmit" class="btn" style="width:100%">Entrar</button>
  <p id="authMsg" class="small" aria-live="polite"></p>
- <p class="muted small"><span id="toggleText">Ainda não tem conta?</span> <button id="toggleAuth" class="btn2">Criar conta</button></p>
+ <p class="muted small">
+  <span id="toggleText">Ainda não tem conta?</span>
+  <button id="toggleAuth" class="btn2">Criar conta</button>
+ </p>
 </section>
 
 <section id="app" class="hidden">
@@ -74,26 +100,41 @@ button,input,select{font:inherit}button{cursor:pointer}
 
 <div id="home">
  <section class="card hero">
-  <div class="muted">Saldo atual</div><div id="balance" class="balance">R$ 0,00</div>
+  <div class="muted">Saldo atual</div>
+  <div id="balance" class="balance">R$ 0,00</div>
   <div class="grid">
    <div><div class="muted">↑ Entradas</div><b id="income" class="green">R$ 0,00</b></div>
    <div><div class="muted">↓ Saídas</div><b id="expense" class="red">R$ 0,00</b></div>
   </div>
  </section>
- <div class="row"><div><b>Resumo do mês</b><div class="muted">Receitas e despesas</div></div><input id="month" type="month" class="field" style="width:auto"></div>
+
+ <div class="row">
+  <div><b>Resumo do mês</b><div class="muted">Receitas e despesas</div></div>
+  <input id="month" type="month" class="field" style="width:auto">
+ </div>
+
  <div class="grid">
   <section class="card"><div class="muted">Receitas no mês</div><b id="monthIncome" class="green">R$ 0,00</b></section>
   <section class="card"><div class="muted">Despesas no mês</div><b id="monthExpense" class="red">R$ 0,00</b></section>
  </div>
+
  <section class="card">
-  <b>Planejamento mensal</b><p class="muted">Defina quanto pretende gastar no mês.</p>
+  <b>Planejamento mensal</b>
+  <p class="muted">Defina quanto pretende gastar no mês.</p>
   <label class="muted" for="budget">Limite de gastos (R$)</label>
-  <div class="row"><input id="budget" class="field" type="number" min="0" step="0.01" placeholder="Ex.: 1500"><button id="saveBudget" class="btn2">Salvar</button></div>
+  <div class="row">
+   <input id="budget" class="field" type="number" min="0" step="0.01" placeholder="Ex.: 1500">
+   <button id="saveBudget" class="btn2">Salvar</button>
+  </div>
   <div class="row"><span class="muted">Gasto no mês</span><b id="budgetSpent">R$ 0,00</b></div>
   <div class="bar-bg"><div id="budgetBar" class="bar-fill" style="width:0%"></div></div>
-  <div class="row" style="margin-top:8px"><span id="budgetPercent" class="muted">Defina seu limite</span><b id="budgetRemaining">—</b></div>
+  <div class="row" style="margin-top:8px">
+   <span id="budgetPercent" class="muted">Defina seu limite</span>
+   <b id="budgetRemaining">—</b>
+  </div>
   <p id="budgetMsg" class="small muted"></p>
  </section>
+
  <section class="card">
   <b>Comparação com o mês anterior</b>
   <div class="grid" style="margin-top:15px">
@@ -101,25 +142,45 @@ button,input,select{font:inherit}button{cursor:pointer}
    <div><div class="muted">Despesas</div><b id="expenseCompare" class="red">—</b><div id="expenseCompareText" class="muted small"></div></div>
   </div>
  </section>
+
  <section class="card">
   <b>Movimentações dos últimos 6 meses</b>
-  <div class="legend" style="margin-top:12px"><span><i class="dot" style="background:#6ee7b7"></i>Receitas</span><span><i class="dot" style="background:#a78bfa"></i>Despesas</span></div>
-  <div id="chart" class="chart"></div><div id="chartLabels" class="chart-labels"></div>
+  <div class="legend" style="margin-top:12px">
+   <span><i class="dot" style="background:#6ee7b7"></i>Receitas</span>
+   <span><i class="dot" style="background:#a78bfa"></i>Despesas</span>
+  </div>
+  <div id="chart" class="chart"></div>
+  <div id="chartLabels" class="chart-labels"></div>
  </section>
- <section class="card"><b>Despesas por categoria</b><div id="categories" class="muted" style="margin-top:14px">Nenhuma despesa neste mês.</div></section>
- <section class="card"><div class="row"><b>Últimas movimentações</b><button class="btn2" data-goto="history">Ver todas</button></div><div id="recent" class="muted" style="margin-top:10px">Carregando...</div></section>
+
+ <section class="card">
+  <b>Despesas por categoria</b>
+  <div id="categories" class="muted" style="margin-top:14px">Nenhuma despesa neste mês.</div>
+ </section>
+
+ <section class="card">
+  <div class="row"><b>Últimas movimentações</b><button class="btn2" data-goto="history">Ver todas</button></div>
+  <div id="recent" class="muted" style="margin-top:10px">Carregando...</div>
+ </section>
 </div>
 
 <div id="history" class="hidden">
  <section class="card">
-  <div class="row"><div><b>Movimentações</b><div class="muted">Histórico da sua conta</div></div><button id="add" class="btn">＋ Adicionar</button></div>
-  <input id="search" class="field" placeholder="Buscar descrição ou categoria"><div id="list">Nenhuma movimentação.</div>
+  <div class="row">
+   <div><b>Movimentações</b><div class="muted">Histórico da sua conta</div></div>
+   <button id="add" class="btn">＋ Adicionar</button>
+  </div>
+  <input id="search" class="field" placeholder="Buscar descrição ou categoria">
+  <div id="list">Nenhuma movimentação.</div>
  </section>
 </div>
 
 <div id="goals" class="hidden">
  <section class="card">
-  <div class="row"><div><b>Minhas metas</b><div class="muted">Acompanhe o que você quer conquistar.</div></div><button id="addGoal" class="btn">＋ Nova meta</button></div>
+  <div class="row">
+   <div><b>Minhas metas</b><div class="muted">Acompanhe o que você quer conquistar.</div></div>
+   <button id="addGoal" class="btn">＋ Nova meta</button>
+  </div>
   <div id="goalList" class="muted" style="margin-top:14px">Carregando metas...</div>
  </section>
 </div>
@@ -129,23 +190,36 @@ button,input,select{font:inherit}button{cursor:pointer}
  <form id="form" class="card">
   <div class="row"><b>Nova movimentação</b><button type="button" id="close" class="btn2">✕</button></div>
   <label class="muted" for="type">Tipo</label>
-  <select id="type" class="field"><option value="income">Receita</option><option value="expense">Despesa</option></select>
-  <label class="muted" for="amount">Valor (R$)</label><input id="amount" class="field" type="number" min="0.01" step="0.01" required placeholder="0,00">
-  <label class="muted" for="description">Descrição</label><input id="description" class="field" maxlength="80" required placeholder="Ex.: Mercado">
-  <label class="muted" for="category">Categoria</label><select id="category" class="field"></select>
-  <label class="muted" for="date">Data</label><input id="date" class="field" type="date" required>
-  <button class="btn" type="submit" style="width:100%">Salvar</button><p id="formMsg" class="small"></p>
+  <select id="type" class="field">
+   <option value="income">Receita</option>
+   <option value="expense">Despesa</option>
+  </select>
+  <label class="muted" for="amount">Valor (R$)</label>
+  <input id="amount" class="field" type="number" min="0.01" step="0.01" required placeholder="0,00">
+  <label class="muted" for="description">Descrição</label>
+  <input id="description" class="field" maxlength="80" required placeholder="Ex.: Mercado">
+  <label class="muted" for="category">Categoria</label>
+  <select id="category" class="field"></select>
+  <label class="muted" for="date">Data</label>
+  <input id="date" class="field" type="date" required>
+  <button class="btn" type="submit" style="width:100%">Salvar</button>
+  <p id="formMsg" class="small"></p>
  </form>
 </div>
 
 <div id="goalModal" class="modal hidden">
  <form id="goalForm" class="card">
   <div class="row"><b>Nova meta</b><button type="button" id="closeGoal" class="btn2">✕</button></div>
-  <label class="muted" for="goalName">Nome da meta</label><input id="goalName" class="field" maxlength="70" required placeholder="Ex.: Comprar um celular">
-  <label class="muted" for="goalTarget">Quanto você quer juntar? (R$)</label><input id="goalTarget" class="field" type="number" min="0.01" step="0.01" required placeholder="Ex.: 2000">
-  <label class="muted" for="goalSaved">Quanto já guardou? (R$)</label><input id="goalSaved" class="field" type="number" min="0" step="0.01" value="0">
-  <label class="muted" for="goalDate">Data desejada (opcional)</label><input id="goalDate" class="field" type="date">
-  <button class="btn" type="submit" style="width:100%">Salvar meta</button><p id="goalMsg" class="small"></p>
+  <label class="muted" for="goalName">Nome da meta</label>
+  <input id="goalName" class="field" maxlength="70" required placeholder="Ex.: Comprar um celular">
+  <label class="muted" for="goalTarget">Quanto você quer juntar? (R$)</label>
+  <input id="goalTarget" class="field" type="number" min="0.01" step="0.01" required placeholder="Ex.: 2000">
+  <label class="muted" for="goalSaved">Quanto já guardou? (R$)</label>
+  <input id="goalSaved" class="field" type="number" min="0" step="0.01" value="0">
+  <label class="muted" for="goalDate">Data desejada (opcional)</label>
+  <input id="goalDate" class="field" type="date">
+  <button class="btn" type="submit" style="width:100%">Salvar meta</button>
+  <p id="goalMsg" class="small"></p>
  </form>
 </div>
 
@@ -158,21 +232,32 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = 'https://nzcinvxqgryyxlnlikdl.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_jJyz51l73AiGr_7VHrGAVQ_NWfHXeqO';
+
 const configured = SUPABASE_URL.startsWith('https://') &&
  !SUPABASE_URL.includes('COLE_AQUI') &&
  !SUPABASE_ANON_KEY.includes('COLE_AQUI');
+
 const $ = id => document.getElementById(id);
 const money = n => Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
 const today = () => {
  const d=new Date();
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 };
+
 const monthNow = () => today().slice(0,7);
+
 const monthOffset = offset => {
- const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+offset);
+ const d=new Date();
+ d.setDate(1);
+ d.setMonth(d.getMonth()+offset);
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 };
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
 let sb=null,user=null,rows=[],goals=[],signup=false;
 
 const categories={
@@ -181,106 +266,215 @@ const categories={
 };
 
 function msg(text,kind='muted'){
- $('globalMsg').className=kind+' small';$('globalMsg').textContent=text;
+ $('globalMsg').className=kind+' small';
+ $('globalMsg').textContent=text;
 }
+
 function showAuth(){
- $('setup').classList.add('hidden');$('auth').classList.remove('hidden');
- $('app').classList.add('hidden');$('logout').classList.add('hidden');
+ $('setup').classList.add('hidden');
+ $('auth').classList.remove('hidden');
+ $('app').classList.add('hidden');
+ $('logout').classList.add('hidden');
 }
+
 function showApp(){
- $('setup').classList.add('hidden');$('auth').classList.add('hidden');
- $('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+ $('setup').classList.add('hidden');
+ $('auth').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ $('logout').classList.remove('hidden');
 }
-function monthRows(month){return rows.filter(x=>String(x.date).startsWith(month));}
-function sum(list,type){return list.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount),0);}
+
+function monthRows(month){
+ return rows.filter(x=>String(x.date).startsWith(month));
+}
+
+function sum(list,type){
+ return list.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount),0);
+}
+
 function itemHTML(x){
- return `<div class="item"><div><b>${esc(x.description)}</b><div class="muted">${esc(x.category)} · ${String(x.date).split('-').reverse().join('/')}</div></div>
- <div style="text-align:right"><b class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'} ${money(x.amount)}</b><br>
- <button class="muted small" data-delete="${esc(x.id)}" style="background:none;border:0;padding:5px 0">Excluir</button></div></div>`;
+ return `<div class="item">
+ <div><b>${esc(x.description)}</b>
+ <div class="muted">${esc(x.category)} · ${String(x.date).split('-').reverse().join('/')}</div></div>
+ <div style="text-align:right">
+ <b class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'} ${money(x.amount)}</b><br>
+ <button class="muted small" data-delete="${esc(x.id)}" style="background:none;border:0;padding:5px 0">Excluir</button>
+ </div></div>`;
 }
+
 function filterList(){
  const q=$('search').value.toLowerCase();
  const filtered=rows.filter(x=>(x.description+' '+x.category).toLowerCase().includes(q));
  $('list').innerHTML=filtered.sort((a,b)=>b.date.localeCompare(a.date)).map(itemHTML).join('')||'<p class="muted">Nenhuma movimentação encontrada.</p>';
 }
+
 function renderBudget(monthExpenses){
  const key='meusaldo_budget_'+(user?.id||'guest')+'_'+$('month').value;
- const saved=localStorage.getItem(key);$('budget').value=saved||'';
- const limit=Number(saved||0);$('budgetSpent').textContent=money(monthExpenses);
- if(!limit){$('budgetBar').style.width='0%';$('budgetPercent').textContent='Defina seu limite';$('budgetRemaining').textContent='—';$('budgetMsg').textContent='';return;}
- const percent=monthExpenses/limit*100,remaining=limit-monthExpenses;
+ const saved=localStorage.getItem(key);
+ $('budget').value=saved||'';
+ const limit=Number(saved||0);
+ $('budgetSpent').textContent=money(monthExpenses);
+
+ if(!limit){
+  $('budgetBar').style.width='0%';
+  $('budgetPercent').textContent='Defina seu limite';
+  $('budgetRemaining').textContent='—';
+  $('budgetMsg').textContent='';
+  return;
+ }
+
+ const percent=monthExpenses/limit*100;
+ const remaining=limit-monthExpenses;
+
  $('budgetBar').style.width=Math.min(percent,100)+'%';
  $('budgetPercent').textContent=percent.toFixed(0)+'% do limite utilizado';
  $('budgetRemaining').textContent=remaining>=0?'Restam '+money(remaining):'Passou '+money(Math.abs(remaining));
  $('budgetRemaining').className=remaining>=0?'green':'red';
  $('budgetMsg').textContent=remaining<0?'Você ultrapassou o limite planejado.':percent>=80?'Atenção: você está perto do limite.':'Você está dentro do limite planejado.';
 }
+
 function renderCompare(){
- const current=$('month').value||monthNow(),previous=monthOffset(-1);
- const nowRows=monthRows(current),prevRows=monthRows(previous);
- const nowInc=sum(nowRows,'income'),prevInc=sum(prevRows,'income');
- const nowExp=sum(nowRows,'expense'),prevExp=sum(prevRows,'expense');
+ const current=$('month').value||monthNow();
+ const previous=monthOffset(-1);
+ const nowRows=monthRows(current);
+ const prevRows=monthRows(previous);
+ const nowInc=sum(nowRows,'income');
+ const prevInc=sum(prevRows,'income');
+ const nowExp=sum(nowRows,'expense');
+ const prevExp=sum(prevRows,'expense');
+
  function comparison(now,prev){
   if(prev===0)return now===0?'Sem movimentação anterior':'Sem base no mês anterior';
   const diff=((now-prev)/prev)*100;
   return `${diff>0?'↑':diff<0?'↓':'→'} ${Math.abs(diff).toFixed(1)}% em relação ao mês anterior`;
  }
- $('incomeCompare').textContent=money(nowInc);$('expenseCompare').textContent=money(nowExp);
+
+ $('incomeCompare').textContent=money(nowInc);
+ $('expenseCompare').textContent=money(nowExp);
  $('incomeCompareText').textContent=comparison(nowInc,prevInc);
  $('expenseCompareText').textContent=comparison(nowExp,prevExp);
 }
+
 function renderChart(){
  const months=Array.from({length:6},(_,i)=>monthOffset(i-5));
- const values=months.map(m=>{const list=monthRows(m);return {month:m,inc:sum(list,'income'),exp:sum(list,'expense')};});
+ const values=months.map(m=>{
+  const list=monthRows(m);
+  return {month:m,inc:sum(list,'income'),exp:sum(list,'expense')};
+ });
  const max=Math.max(1,...values.flatMap(v=>[v.inc,v.exp]));
- $('chart').innerHTML=values.map(v=>`<div class="chart-col" title="${v.month}: receitas ${money(v.inc)}, despesas ${money(v.exp)}">
+
+ $('chart').innerHTML=values.map(v=>`
+ <div class="chart-col" title="${v.month}: receitas ${money(v.inc)}, despesas ${money(v.exp)}">
  <div class="chart-bar chart-income" style="height:${Math.max(2,v.inc/max*100)}%"></div>
- <div class="chart-bar chart-expense" style="height:${Math.max(2,v.exp/max*100)}%"></div></div>`).join('');
+ <div class="chart-bar chart-expense" style="height:${Math.max(2,v.exp/max*100)}%"></div>
+ </div>`).join('');
+
  $('chartLabels').innerHTML=values.map(v=>`<span>${v.month.slice(5,7)}/${v.month.slice(2,4)}</span>`).join('');
 }
+
 function render(){
- const inc=sum(rows,'income'),out=sum(rows,'expense');
- $('balance').textContent=money(inc-out);$('income').textContent=money(inc);$('expense').textContent=money(out);
- const m=monthRows($('month').value||monthNow()),mi=sum(m,'income'),me=sum(m,'expense');
- $('monthIncome').textContent=money(mi);$('monthExpense').textContent=money(me);
- const cats={};m.filter(x=>x.type==='expense').forEach(x=>{cats[x.category]=(cats[x.category]||0)+Number(x.amount);});
- const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]),total=entries.reduce((a,x)=>a+x[1],0);
- $('categories').innerHTML=entries.length?entries.map(([k,v])=>`<div style="margin:12px 0"><div class="row"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar-bg"><div class="bar-fill" style="width:${total?v/total*100:0}%"></div></div></div>`).join(''):'Nenhuma despesa neste mês.';
+ const inc=sum(rows,'income');
+ const out=sum(rows,'expense');
+
+ $('balance').textContent=money(inc-out);
+ $('income').textContent=money(inc);
+ $('expense').textContent=money(out);
+
+ const m=monthRows($('month').value||monthNow());
+ const mi=sum(m,'income');
+ const me=sum(m,'expense');
+
+ $('monthIncome').textContent=money(mi);
+ $('monthExpense').textContent=money(me);
+
+ const cats={};
+ m.filter(x=>x.type==='expense').forEach(x=>{
+  cats[x.category]=(cats[x.category]||0)+Number(x.amount);
+ });
+
+ const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ const total=entries.reduce((a,x)=>a+x[1],0);
+
+ $('categories').innerHTML=entries.length?entries.map(([k,v])=>`
+ <div style="margin:12px 0">
+ <div class="row"><span>${esc(k)}</span><b>${money(v)}</b></div>
+ <div class="bar-bg"><div class="bar-fill" style="width:${total?v/total*100:0}%"></div></div>
+ </div>`).join(''):'Nenhuma despesa neste mês.';
+
  const sorted=[...rows].sort((a,b)=>b.date.localeCompare(a.date)||String(b.created_at||'').localeCompare(String(a.created_at||'')));
+
  $('recent').innerHTML=sorted.slice(0,5).map(itemHTML).join('')||'Nenhuma movimentação.';
- filterList();renderBudget(me);renderCompare();renderChart();
+
+ filterList();
+ renderBudget(me);
+ renderCompare();
+ renderChart();
 }
+
 function renderGoals(){
- if(!goals.length){$('goalList').innerHTML='<p class="muted">Você ainda não criou nenhuma meta. Toque em “Nova meta” para começar.</p>';return;}
+ if(!goals.length){
+  $('goalList').innerHTML='<p class="muted">Você ainda não criou nenhuma meta. Toque em “Nova meta” para começar.</p>';
+  return;
+ }
+
  $('goalList').innerHTML=goals.map(g=>{
-  const target=Number(g.target_amount)||0,saved=Number(g.saved_amount)||0;
-  const percent=target>0?Math.min(saved/target*100,100):0,remaining=Math.max(target-saved,0);
+  const target=Number(g.target_amount)||0;
+  const saved=Number(g.saved_amount)||0;
+  const percent=target>0?Math.min(saved/target*100,100):0;
+  const remaining=Math.max(target-saved,0);
   const date=g.target_date?' · Prazo: '+String(g.target_date).split('-').reverse().join('/'):'';
-  return `<div class="goal-card"><div class="row"><b>${esc(g.name)}</b><span class="purple">${percent.toFixed(0)}%</span></div>
+
+  return `<div class="goal-card">
+  <div class="row"><b>${esc(g.name)}</b><span class="purple">${percent.toFixed(0)}%</span></div>
   <div class="bar-bg"><div class="bar-fill" style="width:${percent}%"></div></div>
   <div class="row" style="margin-top:10px"><span class="green">${money(saved)} guardados</span><span class="muted">Meta: ${money(target)}</span></div>
   <div class="muted small" style="margin-top:6px">${remaining>0?'Faltam '+money(remaining):'Meta alcançada!'}${date}</div>
-  <div class="goal-actions"><button class="btn" data-goal-add="${esc(g.id)}">＋ Guardar dinheiro</button><button class="btn2" data-goal-delete="${esc(g.id)}">Excluir meta</button></div></div>`;
+  <div class="goal-actions">
+  <button class="btn" data-goal-add="${esc(g.id)}">＋ Guardar dinheiro</button>
+  <button class="btn2" data-goal-delete="${esc(g.id)}">Excluir meta</button>
+  </div></div>`;
  }).join('');
 }
+
 async function loadRows(){
+ if(!sb||!user)return;
+
  const {data,error}=await sb.from('transactions').select('*').order('date',{ascending:false});
- if(error){msg('Não foi possível carregar os dados: '+error.message,'error');return;}
- rows=data||[];render();
+
+ if(error){
+  msg('Não foi possível carregar os dados: '+error.message,'error');
+  return;
+ }
+
+ rows=data||[];
+ render();
 }
+
 async function loadGoals(){
+ if(!sb||!user)return;
+
  const {data,error}=await sb.from('goals').select('*').order('created_at',{ascending:false});
- if(error){$('goalList').textContent='Não foi possível carregar as metas: '+error.message;msg('Erro ao carregar metas: '+error.message,'error');return;}
- goals=data||[];renderGoals();
+
+ if(error){
+  $('goalList').textContent='Não foi possível carregar as metas: '+error.message;
+  msg('Erro ao carregar metas: '+error.message,'error');
+  return;
+ }
+
+ goals=data||[];
+ renderGoals();
 }
+
 function categoriesForType(){
- const t=$('type').value;$('category').innerHTML=categories[t].map(c=>`<option>${esc(c)}</option>`).join('');
+ const t=$('type').value;
+ $('category').innerHTML=categories[t].map(c=>`<option>${esc(c)}</option>`).join('');
 }
 
 $('month').value=monthNow();
 $('month').onchange=render;
 $('search').oninput=filterList;
 $('type').onchange=categoriesForType;
+
 $('toggleAuth').onclick=()=>{
  signup=!signup;
  $('authTitle').textContent=signup?'Criar conta':'Entrar no MeuSaldo';
@@ -290,155 +484,50 @@ $('toggleAuth').onclick=()=>{
  $('password').autocomplete=signup?'new-password':'current-password';
  $('authMsg').textContent='';
 };
+
 $('authSubmit').onclick=async()=>{
  if(!sb)return;
- const email=$('email').value.trim(),password=$('password').value;
- if(!email||password.length<8){$('authMsg').textContent='Informe um e-mail e uma senha com pelo menos 8 caracteres.';return;}
- $('authSubmit').disabled=true;let result;
- try{result=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});}
- catch(e){result={error:e};}
+
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ if(!email||password.length<8){
+  $('authMsg').textContent='Informe um e-mail e uma senha com pelo menos 8 caracteres.';
+  return;
+ }
+
+ $('authSubmit').disabled=true;
+ let result;
+
+ try{
+  result=signup
+   ?await sb.auth.signUp({email,password})
+   :await sb.auth.signInWithPassword({email,password});
+ }catch(e){
+  result={error:e};
+ }
+
  $('authSubmit').disabled=false;
- if(result.error){$('authMsg').textContent=result.error.message;}
- else if(signup&&!result.data.session){$('authMsg').textContent='Conta criada! Confira seu e-mail para confirmar o cadastro.';}
- else{$('authMsg').textContent='Tudo certo!';}
+
+ if(result.error){
+  $('authMsg').textContent=result.error.message;
+ }else if(signup&&!result.data.session){
+  $('authMsg').textContent='Conta criada! Confira seu e-mail para confirmar o cadastro.';
+ }else{
+  $('authMsg').textContent='Tudo certo!';
+ }
 };
-$('logout').onclick=async()=>{if(sb)await sb.auth.signOut();};
+
+$('logout').onclick=async()=>{
+ if(sb)await sb.auth.signOut();
+};
+
 $('add').onclick=()=>{
- $('form').reset();$('date').value=today();categoriesForType();
- $('formMsg').textContent='';$('modal').classList.remove('hidden');
-};
-$('close').onclick=()=>$('modal').classList.add('hidden');
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden');};
-$('form').onsubmit=async e=>{
- e.preventDefault();if(!user||!sb)return;
- const amount=Number($('amount').value),description=$('description').value.trim();
- if(!Number.isFinite(amount)||amount<=0||!description){$('formMsg').textContent='Confira o valor e a descrição.';return;}
- const record={user_id:user.id,type:$('type').value,amount,description,category:$('category').value,date:$('date').value};
- 
-button.disabled=true;
-$('formMsg').textContent='Salvando...';
-
-try{
-  const {error}=await sb.from('transactions').insert(record);
-  if(error)throw error;
-
-  $('modal').classList.add('hidden');
-  $('form').reset();
-  await loadRows();
-  msg('Movimentação salva!','success');
-}catch(error){
-  $('formMsg').textContent='Erro ao salvar: '+error.message;
-}finally{
-  button.disabled=false;
-}
+ $('form').reset();
+ $('date').value=today();
+ categoriesForType();
+ $('formMsg').textContent='';
+ $('modal').classList.remove('hidden');
 };
 
-document.addEventListener('click',async e=>{
-  const del=e.target.closest('[data-delete]');
-  if(del){
-    if(!confirm('Deseja excluir esta movimentação?'))return;
-    const {error}=await sb.from('transactions').delete()
-      .eq('id',del.dataset.delete).eq('user_id',user.id);
-    if(error){msg(error.message,'error');return;}
-    await loadRows();
-  }
-
-  const tab=e.target.closest('[data-page]');
-  if(tab){
-    const page=tab.dataset.page;
-    document.querySelectorAll('[data-page]').forEach(t=>t.classList.toggle('active',t===tab));
-    ['home','history','goals'].forEach(id=>$(id).classList.toggle('hidden',id!==page));
-    if(page==='goals')loadGoals();
-  }
-
-  const go=e.target.closest('[data-goto]');
-  if(go)document.querySelector(`[data-page="${go.dataset.goto}"]`)?.click();
-});
-
-$('saveBudget').onclick=()=>{
-  const value=Number($('budget').value),month=$('month').value;
-  if(!month||!Number.isFinite(value)||value<=0){
-    msg('Informe um limite válido.','error');return;
-  }
-  localStorage.setItem('meusaldo_budget_'+user.id+'_'+month,String(value));
-  render();
-};
-
-$('addGoal').onclick=()=>{
-  $('goalForm').reset();
-  $('goalSaved').value='0';
-  $('goalModal').classList.remove('hidden');
-};
-
-$('closeGoal').onclick=()=>$('goalModal').classList.add('hidden');
-
-$('goalModal').onclick=e=>{
-  if(e.target===$('goalModal'))$('goalModal').classList.add('hidden');
-};
-
-$('goalForm').onsubmit=async e=>{
-  e.preventDefault();
-  const name=$('goalName').value.trim();
-  const target=Number($('goalTarget').value);
-  const saved=Number($('goalSaved').value||0);
-
-  if(!name||target<=0||saved<0){
-    $('goalMsg').textContent='Confira os dados da meta.';
-    return;
-  }
-
-  const record={
-    user_id:user.id,name,
-    target_amount:target,
-    saved_amount:saved,
-    target_date:$('goalDate').value||null
-  };
-
-  try{
-    const {error}=await sb.from('goals').insert(record);
-    if(error)throw error;
-    $('goalModal').classList.add('hidden');
-    await loadGoals();
-    msg('Meta criada!','success');
-  }catch(error){
-    $('goalMsg').textContent='Erro: '+error.message;
-  }
-};
-
-$('goalList').onclick=async e=>{
-  const add=e.target.closest('[data-goal-add]');
-  const del=e.target.closest('[data-goal-delete]');
-
-  if(add){
-    const goal=goals.find(g=>String(g.id)===add.dataset.goalAdd);
-    if(!goal)return;
-    const value=prompt('Quanto deseja adicionar à meta?');
-    if(value===null)return;
-    const amount=Number(value.replace(',','.'));
-    if(!Number.isFinite(amount)||amount<=0)return;
-
-    const {error}=await sb.from('goals')
-      .update({saved_amount:Number(goal.saved_amount||0)+amount})
-      .eq('id',goal.id).eq('user_id',user.id);
-
-    if(error){msg(error.message,'error');return;}
-    await loadGoals();
-  }
-
-  if(del){
-    if(!confirm('Deseja excluir esta meta?'))return;
-    const {error}=await sb.from('goals').delete()
-      .eq('id',del.dataset.goalDelete).eq('user_id',user.id);
-    if(error){msg(error.message,'error');return;}
-    await loadGoals();
-  }
-};
-
-$('month').value=monthNow();
-$('month').onchange=render;
-$('search').oninput=filterList;
-$('type').onchange=categoriesForType;
-categoriesForType();
-</script>
-</body>
-</html>
+$('close').onclick=()=>$('modal').classL
