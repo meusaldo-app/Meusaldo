@@ -228,8 +228,6 @@ button{cursor:pointer}
 <button id="add" class="add hidden">+</button>
 <p id="message" class="small"></p>
 
-</main>
-
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -627,4 +625,150 @@ $('transactions').onclick = async e=>{
   .eq('id',button.dataset.delete)
   .eq('user_id',user.id);
 
- if(error){sh
+ if(error){showMessage(error.message);return;}
+ await loadRows();
+};
+
+$('add').onclick = ()=>{
+ $('modal').classList.remove('hidden');
+ $('date').value = new Date().toISOString().slice(0,10);
+};
+
+$('close').onclick = ()=>$('modal').classList.add('hidden');
+
+$('modal').onclick = e=>{
+ if(e.target===$('modal')) $('modal').classList.add('hidden');
+};
+
+$('form').onsubmit = async e=>{
+ e.preventDefault();
+ if(!user || !sb) return;
+
+ const amount = Number($('amount').value);
+ if(amount<=0) return;
+
+ const {error} = await sb.from('transactions').insert({
+  user_id:user.id,
+  type:$('type').value,
+  amount,
+  description:$('description').value.trim(),
+  category:$('category').value,
+  date:$('date').value
+ });
+
+ if(error){showMessage(error.message);return;}
+
+ $('form').reset();
+ $('modal').classList.add('hidden');
+ await loadRows();
+};
+
+$('month').onchange = render;
+
+$('saveBudget').onclick = ()=>{
+ const limit = Number($('budget').value);
+ if(limit<0 || !Number.isFinite(limit)) return;
+
+ localStorage.setItem('budget',String(limit));
+ renderBudget();
+};
+
+$('search').oninput = ()=>{
+ const term = $('search').value.toLowerCase();
+
+ document.querySelectorAll('#transactions .item').forEach(item=>{
+  item.style.display = item.textContent.toLowerCase().includes(term)?'':'none';
+ });
+};
+
+document.querySelectorAll('.tab').forEach(button=>{
+ button.onclick = ()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  ['home','history','goals','profile'].forEach(page=>{
+   $(page).classList.toggle('hidden',page!==button.dataset.page);
+  });
+
+  if(button.dataset.page==='goals') loadGoals();
+  if(button.dataset.page==='profile') loadProfile();
+  if(button.dataset.page==='home') renderChart();
+ };
+});
+
+$('loginForm').onsubmit = async e=>{
+ e.preventDefault();
+ if(!sb) return;
+
+ const email = $('email').value.trim();
+ const password = $('password').value;
+
+ setMessage('authMsg','Aguarde...');
+
+ const result = signup
+  ? await sb.auth.signUp({email,password})
+  : await sb.auth.signInWithPassword({email,password});
+
+ if(result.error){
+  setMessage('authMsg',result.error.message);
+ }else if(signup){
+  setMessage('authMsg','Cadastro criado! Confira seu e-mail para confirmar.');
+ }else{
+  setMessage('authMsg','Login realizado!');
+ }
+};
+
+$('toggleAuth').onclick = ()=>{
+ signup = !signup;
+ $('authTitle').textContent = signup?'Criar conta':'Entrar no MeuSaldo';
+ $('authSubmit').textContent = signup?'Cadastrar':'Entrar';
+ $('toggleText').textContent = signup?'Já tem uma conta?':'Ainda não tem conta?';
+ $('toggleAuth').textContent = signup?'Entrar':'Criar conta';
+};
+
+$('logout').onclick = async ()=>{
+ if(sb) await sb.auth.signOut();
+};
+
+function applySession(session){
+ user = session?.user || null;
+
+ if(user){
+  showApp();
+  loadRows();
+  loadGoals();
+  loadProfile();
+ }else{
+  rows = [];
+  goals = [];
+  showAuth();
+ }
+}
+
+async function start(){
+ try{
+  sb = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+  const {data,error} = await sb.auth.getSession();
+  if(error) throw error;
+
+  applySession(data.session);
+
+  sb.auth.onAuthStateChange((event,session)=>{
+   applySession(session);
+  });
+
+ }catch(error){
+  showAuth();
+  setMessage('authMsg','Erro ao conectar: '+error.message);
+ }
+}
+
+const now = new Date();
+$('month').value = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+$('date').value = now.toISOString().slice(0,10);
+
+start();
+</script>
+</body>
+</html>
