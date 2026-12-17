@@ -47,8 +47,11 @@ button{cursor:pointer}
 .legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#aaa3b5}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .auth{max-width:420px;margin:50px auto}
-.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:15px;z-index:5}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:15px;z-index:5;overflow:auto}
 .modal form{width:min(100%,430px);background:#191622}
+.goal-card{background:#17151f;border:1px solid #302a3b;border-radius:15px;padding:16px;margin:12px 0}
+.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.goal-actions button{font-size:13px}
 @media(max-width:560px){
 .wrap{padding:14px}.balance{font-size:30px}.card{padding:15px}.grid{gap:8px}
 }
@@ -87,6 +90,7 @@ button{cursor:pointer}
 <nav class="tabs">
  <button class="tab active" data-page="home">Visão geral</button>
  <button class="tab" data-page="history">Movimentações</button>
+ <button class="tab" data-page="goals">Minhas metas</button>
 </nav>
 
 <div id="home">
@@ -165,6 +169,16 @@ button{cursor:pointer}
   <div id="list">Nenhuma movimentação.</div>
  </section>
 </div>
+
+<div id="goals" class="hidden">
+ <section class="card">
+  <div class="row">
+   <div><b>Minhas metas</b><div class="muted">Acompanhe o que você quer conquistar.</div></div>
+   <button id="addGoal" class="btn">＋ Nova meta</button>
+  </div>
+  <div id="goalList" class="muted" style="margin-top:14px">Carregando metas...</div>
+ </section>
+</div>
 </section>
 
 <div id="modal" class="modal hidden">
@@ -182,6 +196,22 @@ button{cursor:pointer}
   <input id="date" class="field" type="date" required>
   <button class="btn" style="width:100%">Salvar</button>
   <p id="formMsg" class="small"></p>
+ </form>
+</div>
+
+<div id="goalModal" class="modal hidden">
+ <form id="goalForm" class="card">
+  <div class="row"><b>Nova meta</b><button type="button" id="closeGoal" class="btn2">✕</button></div>
+  <label class="muted">Nome da meta</label>
+  <input id="goalName" class="field" maxlength="70" required placeholder="Ex.: Comprar um celular">
+  <label class="muted">Quanto você quer juntar? (R$)</label>
+  <input id="goalTarget" class="field" type="number" min="0.01" step="0.01" required placeholder="Ex.: 2000">
+  <label class="muted">Quanto já guardou? (R$)</label>
+  <input id="goalSaved" class="field" type="number" min="0" step="0.01" value="0">
+  <label class="muted">Data desejada (opcional)</label>
+  <input id="goalDate" class="field" type="date">
+  <button class="btn" style="width:100%">Salvar meta</button>
+  <p id="goalMsg" class="small"></p>
  </form>
 </div>
 
@@ -212,9 +242,9 @@ const monthOffset = (offset) => {
  d.setMonth(d.getMonth()+offset);
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 };
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let sb=null,user=null,rows=[],signup=false;
+let sb=null,user=null,rows=[],goals=[],signup=false;
 
 const categories={
  income:['Salário','Freelance','Vendas','Presente','Outros'],
@@ -351,11 +381,56 @@ function render(){
  renderChart();
 }
 
+function renderGoals(){
+ if(!goals.length){
+  $('goalList').innerHTML='<p class="muted">Você ainda não criou nenhuma meta. Toque em “Nova meta” para começar.</p>';
+  return;
+ }
+
+ $('goalList').innerHTML=goals.map(g=>{
+  const target=Number(g.target_amount)||0;
+  const saved=Number(g.saved_amount)||0;
+  const percent=target>0?Math.min(saved/target*100,100):0;
+  const remaining=Math.max(target-saved,0);
+  const date=g.target_date
+   ? ' · Prazo: '+String(g.target_date).split('-').reverse().join('/')
+   : '';
+
+  return `<div class="goal-card">
+   <div class="row">
+    <b>${esc(g.name)}</b>
+    <span class="purple">${percent.toFixed(0)}%</span>
+   </div>
+   <div class="bar-bg"><div class="bar-fill" style="width:${percent}%"></div></div>
+   <div class="row" style="margin-top:10px">
+    <span class="green">${money(saved)} guardados</span>
+    <span class="muted">Meta: ${money(target)}</span>
+   </div>
+   <div class="muted small" style="margin-top:6px">${remaining>0?'Faltam '+money(remaining):'Meta alcançada!'}${date}</div>
+   <div class="goal-actions">
+    <button class="btn" data-goal-add="${esc(g.id)}">＋ Guardar dinheiro</button>
+    <button class="btn2" data-goal-delete="${esc(g.id)}">Excluir meta</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+
 async function loadRows(){
  const {data,error}=await sb.from('transactions').select('*').order('date',{ascending:false});
  if(error){msg('Não foi possível carregar os dados: '+error.message,'error');return;}
  rows=data||[];
  render();
+}
+
+async function loadGoals(){
+ const {data,error}=await sb.from('goals').select('*').order('created_at',{ascending:false});
+ if(error){
+  $('goalList').textContent='Não foi possível carregar as metas: '+error.message;
+  msg('Erro ao carregar metas: '+error.message,'error');
+  return;
+ }
+ goals=data||[];
+ renderGoals();
 }
 
 function categoriesForType(){
@@ -375,8 +450,10 @@ if(!configured){
   if(user){
    showApp();
    loadRows();
+   loadGoals();
   }else{
    rows=[];
+   goals=[];
    showAuth();
   }
  });
@@ -385,7 +462,7 @@ if(!configured){
  if(session){
   user=session.user;
   showApp();
-  await loadRows();
+  await Promise.all([loadRows(),loadGoals()]);
  }
 }
 
@@ -432,86 +509,3 @@ $('month').value=monthNow();
 $('month').onchange=render;
 $('search').oninput=filterList;
 $('type').onchange=categoriesForType;
-categoriesForType();
-$('date').value=today();
-
-$('saveBudget').onclick=()=>{
- if(!user)return;
- const value=Number($('budget').value);
- if(value<0||!Number.isFinite(value)){
-  $('budgetMsg').textContent='Informe um limite válido.';
-  return;
- }
- const key='meusaldo_budget_'+user.id+'_'+$('month').value;
- if(value===0)localStorage.removeItem(key);
- else localStorage.setItem(key,String(value));
- render();
- msg('Limite mensal atualizado.','success');
-};
-
-$('add').onclick=()=>{
- $('modal').classList.remove('hidden');
- $('form').reset();
- $('date').value=today();
- categoriesForType();
-};
-
-$('close').onclick=()=>$('modal').classList.add('hidden');
-
-$('form').onsubmit=async e=>{
- e.preventDefault();
- if(!user)return;
-
- const record={
-  user_id:user.id,
-  type:$('type').value,
-  amount:Number($('amount').value),
-  description:$('description').value.trim(),
-  category:$('category').value,
-  date:$('date').value
- };
-
- if(!record.amount||record.amount<=0||!record.description){
-  $('formMsg').textContent='Confira os dados informados.';
-  return;
- }
-
- $('formMsg').textContent='Salvando...';
- const {error}=await sb.from('transactions').insert(record);
- if(error){
-  $('formMsg').textContent='Erro: '+error.message;
-  return;
- }
-
- $('modal').classList.add('hidden');
- await loadRows();
- msg('Movimentação salva e sincronizada.','success');
-};
-
-document.addEventListener('click',async e=>{
- const del=e.target.closest('[data-delete]');
- if(del&&sb&&confirm('Excluir esta movimentação?')){
-  const {error}=await sb.from('transactions').delete().eq('id',del.dataset.delete);
-  if(error)msg('Erro ao excluir: '+error.message,'error');
-  else{
-   await loadRows();
-   msg('Movimentação excluída.','success');
-  }
- }
-
- const goto=e.target.closest('[data-goto]');
- if(goto)changePage(goto.dataset.goto);
-});
-
-function changePage(page){
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- $('home').classList.toggle('hidden',page!=='home');
- $('history').classList.toggle('hidden',page!=='history');
-}
-
-document.querySelectorAll('[data-page]').forEach(b=>{
- b.onclick=()=>changePage(b.dataset.page);
-});
-</script>
-</body>
-</html>
