@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#0c0b11">
 <title>MeuSaldo</title>
 <link rel="manifest" href="manifest.webmanifest">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0c0b11;color:#f8f7fc;font:15px system-ui,sans-serif}
@@ -16,7 +18,7 @@ button{cursor:pointer}
 .top{margin-bottom:22px}
 .brand{font-size:25px;font-weight:800}
 .purple{color:#b58aff}
-.card{background:#17151f;border:1px solid #302a3b;border-radius:17px;padding:18px;margin:13px 0}
+.card,.goal-card{background:#17151f;border:1px solid #302a3b;border-radius:17px;padding:18px;margin:13px 0}
 .hero{background:linear-gradient(125deg,#2b1c43,#171321)}
 .muted{color:#aaa3b5;font-size:13px}
 .balance{font-size:36px;font-weight:800;margin:8px 0 16px}
@@ -24,7 +26,7 @@ button{cursor:pointer}
 .field{width:100%;background:#100e16;border:1px solid #40374d;border-radius:10px;padding:12px;color:white;margin:6px 0 13px}
 .btn{background:#8b5cf6;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700}
 .btn2{background:#292334;color:#e8dcff;border:1px solid #493b5e;border-radius:10px;padding:10px 13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .tab{background:#211c2a;color:#c8bfd4;border:0;padding:10px 14px;border-radius:10px}
 .tab.active{background:#49306c;color:white}
 .hidden{display:none!important}
@@ -35,31 +37,28 @@ button{cursor:pointer}
 .success{color:#86efac}
 .item{padding:13px 0;border-bottom:1px solid #302a3b;display:flex;justify-content:space-between;gap:10px}
 .item:last-child{border:0}
-.bar-bg{height:10px;background:#302a3b;border-radius:20px;overflow:hidden;margin-top:9px}
-.bar-fill{height:100%;background:#9b70f5;border-radius:20px;transition:width .3s}
-.chart{height:160px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding-top:15px}
-.chart-col{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:4px}
-.chart-bar{width:35%;min-height:2px;border-radius:5px 5px 0 0}
-.chart-income{background:#6ee7b7}
-.chart-expense{background:#a78bfa}
-.chart-labels{display:flex;justify-content:space-around;color:#aaa3b5;font-size:11px}
+.bar-bg,.progress{height:10px;background:#302a3b;border-radius:20px;overflow:hidden;margin-top:9px}
+.bar-fill,.progress div{height:100%;background:#9b70f5;border-radius:20px;transition:width .3s}
+.chart{height:160px}
 .legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#aaa3b5}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .auth{max-width:420px;margin:50px auto}
 .modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:15px;z-index:5;overflow:auto}
-.modal form{width:min(100%,430px);background:#191622}
-.goal-card{background:#17151f;border:1px solid #302a3b;border-radius:15px;padding:16px;margin:12px 0}
-.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.goal-actions button{font-size:13px}
+.modal-box{width:min(100%,430px);background:#191622;border:1px solid #40374d;border-radius:17px;padding:20px}
+.secondary{background:#292334;color:#e8dcff}
+.delete{background:#39202a;color:#fda4af;border:0;border-radius:8px;padding:7px 10px;margin-top:7px}
+.add{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border:0;border-radius:50%;background:#8b5cf6;color:white;font-size:32px;box-shadow:0 5px 20px #0008}
 .profile-photo{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#302a3b;display:none;margin:15px auto}
 @media(max-width:560px){
  .wrap{padding:14px}
  .balance{font-size:30px}
  .card{padding:15px}
  .grid{gap:8px}
+ .add{right:16px;bottom:16px}
 }
 </style>
 </head>
+
 <body>
 <main class="wrap">
 
@@ -71,27 +70,29 @@ button{cursor:pointer}
  <button id="logout" class="btn2 hidden">Sair</button>
 </header>
 
-<section id="setup" class="card hidden">
- <b>Configuração necessária</b>
- <p class="muted">Verifique a conexão com o Supabase.</p>
-</section>
-
-<section id="auth" class="auth card hidden">
+<section id="auth" class="auth card">
  <h2 id="authTitle">Entrar no MeuSaldo</h2>
  <p class="muted">Seus dados ficam vinculados à sua conta.</p>
- <label class="muted" for="email">E-mail</label>
- <input id="email" class="field" type="email" autocomplete="email" placeholder="voce@email.com">
- <label class="muted" for="password">Senha</label>
- <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
- <button id="authSubmit" class="btn" style="width:100%">Entrar</button>
+
+ <form id="loginForm">
+  <label class="muted" for="email">E-mail</label>
+  <input id="email" class="field" type="email" autocomplete="email" placeholder="voce@email.com" required>
+
+  <label class="muted" for="password">Senha</label>
+  <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres" required>
+
+  <button id="authSubmit" class="btn" type="submit" style="width:100%">Entrar</button>
+ </form>
+
  <p id="authMsg" class="small" aria-live="polite"></p>
  <p class="muted small">
   <span id="toggleText">Ainda não tem conta?</span>
-  <button id="toggleAuth" class="btn2">Criar conta</button>
+  <button id="toggleAuth" class="btn2" type="button">Criar conta</button>
  </p>
 </section>
 
 <section id="app" class="hidden">
+
 <nav class="tabs">
  <button class="tab active" data-page="home">Visão geral</button>
  <button class="tab" data-page="history">Movimentações</button>
@@ -101,7 +102,7 @@ button{cursor:pointer}
 
 <div id="home">
  <section class="card hero">
-  <div class="muted">Saldo atual</div>
+  <div class="muted">Saldo do mês</div>
   <div id="balance" class="balance">R$ 0,00</div>
   <div class="grid">
    <div><div class="muted">↑ Entradas</div><b id="income" class="green">R$ 0,00</b></div>
@@ -143,555 +144,487 @@ button{cursor:pointer}
    <div><div class="muted">Despesas</div><b id="expenseCompare" class="red">—</b><div id="expenseCompareText" class="muted small"></div></div>
   </div>
  </section>
-    <section class="card">
-      <b>Últimos 6 meses</b>
-      <canvas id="chart" height="180"></canvas>
-    </section>
 
-    <section class="card">
-      <b>Despesas por categoria</b>
-      <div id="categorySummary"></div>
-    </section>
-  </main>
-
-  <main id="history" class="hidden">
-    <section class="card">
-      <b>Movimentações</b>
-      <input id="search" class="field" placeholder="Pesquisar movimentação">
-      <div id="transactions"></div>
-    </section>
-  </main>
-
-  <main id="goals" class="hidden">
-    <section class="card">
-      <b>Minhas metas</b>
-      <form id="goalForm">
-        <input id="goalName" class="field" placeholder="Nome da meta" required>
-        <input id="goalTarget" class="field" type="number" step="0.01" placeholder="Valor desejado" required>
-        <input id="goalDate" class="field" type="date">
-        <button class="btn" style="width:100%">Criar meta</button>
-        <p id="goalMsg" class="small"></p>
-      </form>
-      <div id="goalsList"></div>
-    </section>
-  </main>
-
-  <main id="profile" class="hidden">
-    <section class="card">
-      <b>Meu perfil</b>
-      <div style="text-align:center;margin:20px">
-        <img id="profilePhoto" class="profile-photo" alt="Foto de perfil">
-        <input id="photoFile" class="field" type="file" accept="image/*">
-      </div>
-      <label>Nome</label>
-      <input id="profileName" class="field" placeholder="Seu nome">
-      <label>E-mail</label>
-      <input id="profileEmail" class="field" disabled>
-      <button id="saveProfile" class="btn" style="width:100%">Salvar perfil</button>
-      <p id="profileMsg" class="small"></p>
-    </section>
-  </main>
-
-  <div id="modal" class="modal hidden">
-    <form id="form" class="modal-box">
-      <h3>Nova movimentação</h3>
-      <select id="type" class="field">
-        <option value="income">Receita</option>
-        <option value="expense">Despesa</option>
-      </select>
-      <input id="amount" class="field" type="number" step="0.01" placeholder="Valor" required>
-      <input id="description" class="field" placeholder="Descrição" required>
-      <select id="category" class="field"></select>
-      <input id="date" class="field" type="date" required>
-      <button class="btn" style="width:100%">Salvar</button>
-      <button type="button" id="close" class="btn secondary" style="width:100%">Cancelar</button>
-    </form>
+ <section class="card">
+  <b>Últimos 6 meses</b>
+  <canvas id="chart" height="180" style="width:100%"></canvas>
+  <div class="legend">
+   <span><i class="dot" style="background:#35d39a"></i>Receitas</span>
+   <span><i class="dot" style="background:#ff647c"></i>Despesas</span>
   </div>
-
-  <button id="add" class="add">+</button>
-  <p id="message" class="small"></p>
-
-  <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-    const $ = id => document.getElementById(id);
-
-    const SUPABASE_URL = 'https://nzcinvxqgryyxlnlikdl.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_jJyz51l73AiGr_7VHrGAVQ_NWfHXeqO';
-
-    let sb = null, user = null, rows = [], goals = [], signup = false;
-
-    const money = value => Number(value || 0).toLocaleString('pt-BR',{
-      style:'currency',currency:'BRL'
-    });
-
-    function showMessage(message){
-      $('message').textContent = message;
-    }
-
-    function renderBudget(){
-      const limit = Number(localStorage.getItem('budget') || 0);
-      const expenses = rows
-        .filter(row => row.type === 'expense' && row.date?.slice(0,7) === $('month').value)
-        .reduce((sum,row) => sum + Number(row.amount),0);
-
-      $('budgetLimit').textContent = money(limit);
-      $('budgetSpent').textContent = money(expenses);
-      const remaining = limit - expenses;
-      $('budgetRemaining').textContent = money(remaining);
-
-      const percent = limit > 0 ? expenses / limit * 100 : 0;
-      $('budgetBar').style.width = Math.min(percent,100) + '%';
-      $('budgetMsg').textContent = remaining < 0
-        ? 'Você ultrapassou o limite planejado.'
-        : percent >= 80
-          ? 'Atenção: você está perto do limite.'
-          : 'Você está dentro do limite planejado.';
-    }
-    function setMessage(id, message){
-      const element = $(id);
-      if(element) element.textContent = message;
-    }
-
-    function showApp(){
-      $('auth').classList.add('hidden');
-      $('app').classList.remove('hidden');
-    }
-
-    function showAuth(){
-      $('app').classList.add('hidden');
-      $('auth').classList.remove('hidden');
-    }
-
-    function renderCompare(){
-      const current = $('month').value;
-      const [year,month] = current.split('-').map(Number);
-      const previousDate = new Date(year,month-2,1);
-      const previous = previousDate.getFullYear() + '-' +
-        String(previousDate.getMonth()+1).padStart(2,'0');
-
-      function total(type,date){
-        return rows.filter(r => r.type === type && r.date?.slice(0,7) === date)
-          .reduce((sum,r) => sum + Number(r.amount),0);
-      }
-
-      ['income','expense'].forEach(type => {
-        const now = total(type,current);
-        const before = total(type,previous);
-        const difference = now-before;
-        const valueId = type === 'income' ? 'incomeCompare' : 'expenseCompare';
-        const textId = type === 'income' ? 'incomeCompareText' : 'expenseCompareText';
-
-        $(valueId).textContent = money(now);
-        $(textId).textContent = before === 0
-          ? 'Sem dados do mês anterior'
-          : (difference >= 0 ? '+' : '') + money(difference) + ' em relação ao mês anterior';
-      });
-    }
-
-    function renderChart(){
-      const canvas = $('chart');
-      if(!canvas) return;
-
-      const ctx = canvas.getContext('2d');
-      const width = canvas.width = canvas.clientWidth * devicePixelRatio;
-      const height = canvas.height = 180 * devicePixelRatio;
-      ctx.clearRect(0,0,width,height);
-
-      const dates = [];
-      const now = new Date();
-      for(let i=5;i>=0;i--){
-        const d = new Date(now.getFullYear(),now.getMonth()-i,1);
-        dates.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
-      }
-
-      const values = dates.map(date => ({
-        income: rows.filter(r=>r.type==='income'&&r.date?.slice(0,7)===date)
-          .reduce((s,r)=>s+Number(r.amount),0),
-        expense: rows.filter(r=>r.type==='expense'&&r.date?.slice(0,7)===date)
-          .reduce((s,r)=>s+Number(r.amount),0)
-      }));
-
-      const max = Math.max(1,...values.flatMap(v=>[v.income,v.expense]));
-      const gap = width/7;
-      const barWidth = Math.min(18*devicePixelRatio,gap/3);
-
-      values.forEach((v,i)=>{
-        const x = gap*(i+0.8);
-        const h1 = v.income/max*(height-35*devicePixelRatio);
-        const h2 = v.expense/max*(height-35*devicePixelRatio);
-
-        ctx.fillStyle = '#35d39a';
-        ctx.fillRect(x,height-h1-20*devicePixelRatio,barWidth,h1);
-
-        ctx.fillStyle = '#ff647c';
-        ctx.fillRect(x+barWidth+3*devicePixelRatio,height-h2-20*devicePixelRatio,barWidth,h2);
-
-        ctx.fillStyle = '#aaa';
-        ctx.font = `${10*devicePixelRatio}px Arial`;
-        ctx.fillText(dates[i].slice(5),x,height-3*devicePixelRatio);
-      });
-    }
-
-    function renderCategories(){
-      const container = $('categorySummary');
-      if(!container) return;
-
-      const selectedMonth = $('month').value;
-      const expenses = rows.filter(r =>
-        r.type==='expense' && r.date?.slice(0,7)===selectedMonth
-      );
-
-      const totals = {};
-      expenses.forEach(r=>{
-        const category = r.category || 'Outros';
-        totals[category] = (totals[category]||0) + Number(r.amount);
-      });
-
-      container.innerHTML = Object.entries(totals)
-        .sort((a,b)=>b[1]-a[1])
-        .map(([name,value])=>`
-          <div class="item">
-            <span>${name}</span>
-            <b>${money(value)}</b>
-          </div>
-        `).join('') || '<p class="muted">Nenhuma despesa neste mês.</p>';
-    }
-
-    function render(){
-      const selectedMonth = $('month').value;
-      const monthRows = rows.filter(r=>r.date?.slice(0,7)===selectedMonth);
-
-      const income = monthRows.filter(r=>r.type==='income')
-        .reduce((s,r)=>s+Number(r.amount),0);
-      const expense = monthRows.filter(r=>r.type==='expense')
-        .reduce((s,r)=>s+Number(r.amount),0);
-
-      $('balance').textContent = money(income-expense);
-      $('incomeTotal').textContent = money(income);
-      $('expenseTotal').textContent = money(expense);
-
-      const list = $('transactions');
-      if(list){
-        list.innerHTML = [...monthRows].reverse().map(r=>`
-          <div class="item">
-            <div>
-              <b>${r.description || 'Movimentação'}</b>
-              <div class="muted small">${r.category || 'Outros'} · ${r.date || ''}</div>
-            </div>
-            <div>
-              <b class="${r.type==='income'?'green':'red'}">
-                ${r.type==='income'?'+':'-'} ${money(r.amount)}
-              </b>
-              <button class="delete" data-delete="${r.id}">Excluir</button>
-            </div>
-          </div>
-        `).join('') || '<p class="muted">Nenhuma movimentação neste mês.</p>';
-      }
-
-      renderBudget();
-      renderCompare();
-      renderChart();
-      renderCategories();
-    }
-
-    async function loadRows(){
-      if(!sb || !user) return;
-      const {data,error} = await sb.from('transactions')
-        .select('*').order('date',{ascending:false});
-
-      if(error){showMessage(error.message);return;}
-      rows = data || [];
-      render();
-    }
-
-    async function loadGoals(){
-      if(!sb || !user) return;
-      const {data,error} = await sb.from('goals')
-        .select('*').order('created_at',{ascending:false});
-
-      if(error){setMessage('goalMsg',error.message);return;}
-      goals = data || [];
-      renderGoals();
-    }
-
-    function renderGoals(){
-      const container = $('goalsList');
-      if(!container) return;
-
-      container.innerHTML = goals.map(g=>{
-        const target = Number(g.target_amount);
-        const saved = Number(g.saved_amount);
-        const percent = target > 0 ? Math.min(saved/target*100,100) : 0;
-
-        return `
-          <div class="item">
-            <div style="width:100%">
-              <b>${g.name}</b>
-              <p class="small muted">${money(saved)} de ${money(target)}</p>
-              <div class="progress"><div style="width:${percent}%"></div></div>
-              <p class="small">${percent.toFixed(0)}% concluído</p>
-              <input class="field" type="number" min="0.01" step="0.01"
-                placeholder="Adicionar valor" id="goal-add-${g.id}">
-              <button class="btn" data-add-goal="${g.id}">Adicionar</button>
-              <button class="delete" data-delete-goal="${g.id}">Excluir meta</button>
-            </div>
-          </div>
-        `;
-      }).join('') || '<p class="muted">Você ainda não criou metas.</p>';
-    }
-
-    async function loadProfile(){
-      if(!user) return;
-      const metadata = user.user_metadata || {};
-      $('profileName').value = metadata.display_name || '';
-      $('profileEmail').value = user.email || '';
-
-      const avatar = metadata.avatar_url || '';
-      if(avatar){
-        $('profilePhoto').src = avatar;
-      }else{
-        $('profilePhoto').removeAttribute('src');
-      }
-    }
-
-    $('photoFile').onchange = ()=>{
-      const file = $('photoFile').files[0];
-      if(file) $('profilePhoto').src = URL.createObjectURL(file);
-    };
-
-    $('saveProfile').onclick = async ()=>{
-      if(!user || !sb) return;
-
-      const name = $('profileName').value.trim();
-      const file = $('photoFile').files[0];
-      let avatar = user.user_metadata?.avatar_url || '';
-
-      setMessage('profileMsg','Salvando...');
-
-      if(file){
-        if(!file.type.startsWith('image/')){
-          setMessage('profileMsg','Escolha uma imagem válida.');
-          return;
-        }
-
-        const path = user.id + '/avatar';
-        const {error:uploadError} = await sb.storage
-          .from('profile-photos')
-          .upload(path,file,{upsert:true,contentType:file.type});
-
-        if(uploadError){
-          setMessage('profileMsg','Erro ao enviar foto: '+uploadError.message);
-          return;
-        }
-
-        const {data} = sb.storage.from('profile-photos').getPublicUrl(path);
-        avatar = data.publicUrl;
-      }
-
-      const {error} = await sb.auth.updateUser({
-        data:{display_name:name,avatar_url:avatar}
-      });
-
-      if(error){
-        setMessage('profileMsg','Erro: '+error.message);
-        return;
-      }
-
-      const {data} = await sb.auth.getUser();
-      user = data.user;
-      await loadProfile();
-      setMessage('profileMsg','Perfil salvo com sucesso!');
-    };
-
-    $('goalForm').onsubmit = async e=>{
-      e.preventDefault();
-      if(!user || !sb) return;
-
-      const name = $('goalName').value.trim();
-      const target = Number($('goalTarget').value);
-      if(!name || target<=0) return;
-
-      const {error} = await sb.from('goals').insert({
-        user_id:user.id,
-        name,
-        target_amount:target,
-        saved_amount:0,
-        target_date:$('goalDate').value || null
-      });
-
-      if(error){setMessage('goalMsg',error.message);return;}
-
-      $('goalForm').reset();
-      setMessage('goalMsg','Meta criada!');
-      await loadGoals();
-    };
-
-    $('goalsList').onclick = async e=>{
-      const addButton = e.target.closest('[data-add-goal]');
-      const deleteButton = e.target.closest('[data-delete-goal]');
-
-      if(addButton){
-        const id = addButton.dataset.addGoal;
-        const input = $('goal-add-'+id);
-        const amount = Number(input.value);
-        const goal = goals.find(g=>String(g.id)===String(id));
-        if(!goal || amount<=0) return;
-
-        const {error} = await sb.from('goals')
-          .update({saved_amount:Number(goal.saved_amount)+amount})
-          .eq('id',id).eq('user_id',user.id);
-
-        if(error){setMessage('goalMsg',error.message);return;}
-        await loadGoals();
-      }
-
-      if(deleteButton){
-        if(!confirm('Excluir esta meta?')) return;
-        const {error} = await sb.from('goals')
-          .delete().eq('id',deleteButton.dataset.deleteGoal)
-          .eq('user_id',user.id);
-
-        if(error){setMessage('goalMsg',error.message);return;}
-        await loadGoals();
-      }
-    };
-
-    $('transactions').onclick = async e=>{
-      const button = e.target.closest('[data-delete]');
-      if(!button) return;
-      if(!confirm('Excluir esta movimentação?')) return;
-
-      const {error} = await sb.from('transactions')
-        .delete().eq('id',button.dataset.delete)
-        .eq('user_id',user.id);
-
-      if(error){showMessage(error.message);return;}
-      await loadRows();
-    };
-
-    $('add').onclick = ()=>{
-      $('modal').classList.remove('hidden');
-      $('date').value = new Date().toISOString().slice(0,10);
-    };
-
-    $('close').onclick = ()=>$('modal').classList.add('hidden');
-
-    $('modal').onclick = e=>{
-      if(e.target===$('modal')) $('modal').classList.add('hidden');
-    };
-
-    $('form').onsubmit = async e=>{
-      e.preventDefault();
-      if(!user || !sb) return;
-
-      const amount = Number($('amount').value);
-      if(amount<=0) return;
-
-      const {error} = await sb.from('transactions').insert({
-        user_id:user.id,
-        type:$('type').value,
-        amount,
-        description:$('description').value.trim(),
-        category:$('category').value,
-        date:$('date').value
-      });
-
-      if(error){showMessage(error.message);return;}
-
-      $('form').reset();
-      $('modal').classList.add('hidden');
-      await loadRows();
-    };
-
-    $('month').onchange = render;
-
-    $('search').oninput = ()=>{
-      const term = $('search').value.toLowerCase();
-      document.querySelectorAll('#transactions .item').forEach(item=>{
-        item.style.display = item.textContent.toLowerCase().includes(term) ? '' : 'none';
-      });
-    };
-
-    document.querySelectorAll('.tab').forEach(button=>{
-      button.onclick = ()=>{
-        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-        button.classList.add('active');
-
-        ['home','history','goals','profile'].forEach(page=>{
-          $(page).classList.toggle('hidden',page!==button.dataset.page);
-        });
-
-        if(button.dataset.page==='goals') loadGoals();
-        if(button.dataset.page==='profile') loadProfile();
-      };
-    });
-
-    const configured = SUPABASE_URL && SUPABASE_KEY;
-
-    if(configured){
-      try{
-        sb = createClient(SUPABASE_URL,SUPABASE_KEY);
-
-        sb.auth.onAuthStateChange(async (event,session)=>{
-          user = session?.user || null;
-
-          if(user){
-            showApp();
-            await loadRows();
-            await loadGoals();
-            await loadProfile();
-          }else{
-            showAuth();
-          }
-        });
-
-        const {data} = await sb.auth.getSession();
-        user = data.session?.user || null;
-
-        if(user){
-          showApp();
-          await loadRows();
-          await loadGoals();
-          await loadProfile();
-        }else{
-          showAuth();
-        }
-      }catch(error){
-        showMessage('Erro ao conectar: '+error.message);
-      }
-    }
-
-    $('loginForm').onsubmit = async e=>{
-      e.preventDefault();
-      if(!sb) return;
-
-      const email = $('email').value.trim();
-      const password = $('password').value;
-
-      const result = signup
-        ? await sb.auth.signUp({email,password})
-        : await sb.auth.signInWithPassword({email,password});
-
-      if(result.error){
-        setMessage('authMsg',result.error.message);
-      }else if(signup){
-        setMessage('authMsg','Cadastro criado! Confira seu e-mail para confirmar.');
-      }
-    };
-
-    $('toggleAuth').onclick = ()=>{
-      signup = !signup;
-      $('authTitle').textContent = signup ? 'Criar conta' : 'Entrar';
-      $('authSubmit').textContent = signup ? 'Cadastrar' : 'Entrar';
-      $('toggleAuth').textContent = signup
-        ? 'Já tenho uma conta'
-        : 'Criar uma conta';
-    };
-
-    $('logout').onclick = async ()=>{
-      if(sb) await sb.auth.signOut();
-    };
-  </script>
-</body>
-</html>
+ </section>
+
+ <section class="card">
+  <b>Despesas por categoria</b>
+  <div id="categorySummary"></div>
+ </section>
+</div>
+
+<div id="history" class="hidden">
+ <section class="card">
+  <b>Movimentações</b>
+  <input id="search" class="field" placeholder="Pesquisar movimentação">
+  <div id="transactions"></div>
+ </section>
+</div>
+
+<div id="goals" class="hidden">
+ <section class="card">
+  <b>Minhas metas</b>
+  <form id="goalForm">
+   <input id="goalName" class="field" placeholder="Nome da meta" required>
+   <input id="goalTarget" class="field" type="number" min="0.01" step="0.01" placeholder="Valor desejado" required>
+   <input id="goalDate" class="field" type="date">
+   <button class="btn" style="width:100%">Criar meta</button>
+   <p id="goalMsg" class="small"></p>
+  </form>
+  <div id="goalsList"></div>
+ </section>
+</div>
+
+<div id="profile" class="hidden">
+ <section class="card">
+  <b>Meu perfil</b>
+  <div style="text-align:center;margin:20px">
+   <img id="profilePhoto" class="profile-photo" alt="Foto de perfil">
+   <input id="photoFile" class="field" type="file" accept="image/*">
+  </div>
+  <label>Nome</label>
+  <input id="profileName" class="field" placeholder="Seu nome">
+  <label>E-mail</label>
+  <input id="profileEmail" class="field" disabled>
+  <button id="saveProfile" class="btn" style="width:100%">Salvar perfil</button>
+  <p id="profileMsg" class="small"></p>
+ </section>
+</div>
+
+</section>
+
+<div id="modal" class="modal hidden">
+ <form id="form" class="modal-box">
+  <h3>Nova movimentação</h3>
+  <select id="type" class="field">
+   <option value="income">Receita</option>
+   <option value="expense">Despesa</option>
+  </select>
+  <input id="amount" class="field" type="number" min="0.01" step="0.01" placeholder="Valor" required>
+  <input id="description" class="field" placeholder="Descrição" required>
+  <select id="category" class="field" required>
+   <option value="Alimentação">Alimentação</option>
+   <option value="Transporte">Transporte</option>
+   <option value="Moradia">Moradia</option>
+   <option value="Lazer">Lazer</option>
+   <option value="Saúde">Saúde</option>
+   <option value="Educação">Educação</option>
+   <option value="Compras">Compras</option>
+   <option value="Outros">Outros</option>
+  </select>
+  <input id="date" class="field" type="date" required>
+  <button class="btn" style="width:100%">Salvar</button>
+  <button type="button" id="close" class="btn secondary" style="width:100%;margin-top:8px">Cancelar</button>
+ </form>
+</div>
+
+<button id="add" class="add hidden">+</button>
+<p id="message" class="small"></p>
+
+</main>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = id => document.getElementById(id);
+
+const SUPABASE_URL = 'https://nzcinvxqgryyxlnlikdl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_jJyz51l73AiGr_7VHrGAVQ_NWfHXeqO';
+
+let sb = null;
+let user = null;
+let rows = [];
+let goals = [];
+let signup = false;
+
+const money = value => Number(value || 0).toLocaleString('pt-BR',{
+ style:'currency',
+ currency:'BRL'
+});
+
+function setMessage(id,message){
+ const element = $(id);
+ if(element) element.textContent = message;
+}
+
+function showMessage(message){
+ setMessage('message',message);
+}
+
+function showApp(){
+ $('auth').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ $('logout').classList.remove('hidden');
+ $('add').classList.remove('hidden');
+}
+
+function showAuth(){
+ $('app').classList.add('hidden');
+ $('auth').classList.remove('hidden');
+ $('logout').classList.add('hidden');
+ $('add').classList.add('hidden');
+}
+
+function renderBudget(){
+ const limit = Number(localStorage.getItem('budget') || 0);
+ const expenses = rows
+  .filter(r=>r.type==='expense' && r.date?.slice(0,7)===$('month').value)
+  .reduce((sum,r)=>sum+Number(r.amount),0);
+
+ $('budget').value = limit || '';
+ $('budgetSpent').textContent = money(expenses);
+
+ if(limit<=0){
+  $('budgetRemaining').textContent = '—';
+  $('budgetPercent').textContent = 'Defina seu limite';
+  $('budgetBar').style.width = '0%';
+  $('budgetMsg').textContent = '';
+  return;
+ }
+
+ const remaining = limit-expenses;
+ const percent = expenses/limit*100;
+
+ $('budgetRemaining').textContent = money(remaining);
+ $('budgetPercent').textContent = percent.toFixed(0)+'% utilizado';
+ $('budgetBar').style.width = Math.min(percent,100)+'%';
+ $('budgetMsg').textContent = remaining<0
+  ? 'Você ultrapassou o limite planejado.'
+  : percent>=80
+   ? 'Atenção: você está perto do limite.'
+   : 'Você está dentro do limite planejado.';
+}
+
+function renderCompare(){
+ const current = $('month').value;
+ const [year,month] = current.split('-').map(Number);
+ const previousDate = new Date(year,month-2,1);
+ const previous = previousDate.getFullYear()+'-'+
+  String(previousDate.getMonth()+1).padStart(2,'0');
+
+ function total(type,date){
+  return rows.filter(r=>r.type===type && r.date?.slice(0,7)===date)
+   .reduce((sum,r)=>sum+Number(r.amount),0);
+ }
+
+ ['income','expense'].forEach(type=>{
+  const now = total(type,current);
+  const before = total(type,previous);
+  const difference = now-before;
+  const valueId = type==='income'?'incomeCompare':'expenseCompare';
+  const textId = type==='income'?'incomeCompareText':'expenseCompareText';
+
+  $(valueId).textContent = money(now);
+  $(textId).textContent = before===0
+   ? 'Sem dados do mês anterior'
+   : (difference>=0?'+':'')+money(difference)+' em relação ao mês anterior';
+ });
+}
+
+function renderChart(){
+ const canvas = $('chart');
+ if(!canvas) return;
+
+ const ctx = canvas.getContext('2d');
+ const ratio = window.devicePixelRatio || 1;
+ const width = canvas.clientWidth || 300;
+ const height = 180;
+
+ canvas.width = width*ratio;
+ canvas.height = height*ratio;
+ ctx.scale(ratio,ratio);
+ ctx.clearRect(0,0,width,height);
+
+ const dates = [];
+ const now = new Date();
+
+ for(let i=5;i>=0;i--){
+  const d = new Date(now.getFullYear(),now.getMonth()-i,1);
+  dates.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
+ }
+
+ const values = dates.map(date=>({
+  income:rows.filter(r=>r.type==='income'&&r.date?.slice(0,7)===date)
+   .reduce((s,r)=>s+Number(r.amount),0),
+  expense:rows.filter(r=>r.type==='expense'&&r.date?.slice(0,7)===date)
+   .reduce((s,r)=>s+Number(r.amount),0)
+ }));
+
+ const max = Math.max(1,...values.flatMap(v=>[v.income,v.expense]));
+ const gap = width/7;
+ const barWidth = Math.min(14,gap/3);
+
+ values.forEach((v,i)=>{
+  const x = gap*(i+0.8);
+  const h1 = v.income/max*135;
+  const h2 = v.expense/max*135;
+
+  ctx.fillStyle = '#35d39a';
+  ctx.fillRect(x,height-h1-20,barWidth,h1);
+
+  ctx.fillStyle = '#ff647c';
+  ctx.fillRect(x+barWidth+3,height-h2-20,barWidth,h2);
+
+  ctx.fillStyle = '#aaa';
+  ctx.font = '10px Arial';
+  ctx.fillText(dates[i].slice(5),x,height-3);
+ });
+}
+
+function renderCategories(){
+ const container = $('categorySummary');
+ const selectedMonth = $('month').value;
+
+ const expenses = rows.filter(r=>
+  r.type==='expense' && r.date?.slice(0,7)===selectedMonth
+ );
+
+ const totals = {};
+ expenses.forEach(r=>{
+  const category = r.category || 'Outros';
+  totals[category] = (totals[category]||0)+Number(r.amount);
+ });
+
+ container.innerHTML = Object.entries(totals)
+  .sort((a,b)=>b[1]-a[1])
+  .map(([name,value])=>`
+   <div class="item"><span>${name}</span><b>${money(value)}</b></div>
+  `).join('') || '<p class="muted">Nenhuma despesa neste mês.</p>';
+}
+
+function render(){
+ const selectedMonth = $('month').value;
+ const monthRows = rows.filter(r=>r.date?.slice(0,7)===selectedMonth);
+
+ const income = monthRows.filter(r=>r.type==='income')
+  .reduce((s,r)=>s+Number(r.amount),0);
+
+ const expense = monthRows.filter(r=>r.type==='expense')
+  .reduce((s,r)=>s+Number(r.amount),0);
+
+ $('balance').textContent = money(income-expense);
+ $('income').textContent = money(income);
+ $('expense').textContent = money(expense);
+ $('monthIncome').textContent = money(income);
+ $('monthExpense').textContent = money(expense);
+
+ const list = $('transactions');
+
+ list.innerHTML = [...monthRows].reverse().map(r=>`
+  <div class="item">
+   <div>
+    <b>${r.description || 'Movimentação'}</b>
+    <div class="muted small">${r.category || 'Outros'} · ${r.date || ''}</div>
+   </div>
+   <div>
+    <b class="${r.type==='income'?'green':'red'}">
+     ${r.type==='income'?'+':'-'} ${money(r.amount)}
+    </b>
+    <button class="delete" data-delete="${r.id}">Excluir</button>
+   </div>
+  </div>
+ `).join('') || '<p class="muted">Nenhuma movimentação neste mês.</p>';
+
+ renderBudget();
+ renderCompare();
+ renderChart();
+ renderCategories();
+}
+
+async function loadRows(){
+ if(!sb || !user) return;
+
+ const {data,error} = await sb.from('transactions')
+  .select('*')
+  .eq('user_id',user.id)
+  .order('date',{ascending:false});
+
+ if(error){showMessage(error.message);return;}
+ rows = data || [];
+ render();
+}
+
+async function loadGoals(){
+ if(!sb || !user) return;
+
+ const {data,error} = await sb.from('goals')
+  .select('*')
+  .eq('user_id',user.id)
+  .order('created_at',{ascending:false});
+
+ if(error){setMessage('goalMsg',error.message);return;}
+ goals = data || [];
+ renderGoals();
+}
+
+function renderGoals(){
+ const container = $('goalsList');
+
+ container.innerHTML = goals.map(g=>{
+  const target = Number(g.target_amount);
+  const saved = Number(g.saved_amount);
+  const percent = target>0?Math.min(saved/target*100,100):0;
+
+  return `
+   <div class="goal-card">
+    <b>${g.name}</b>
+    <p class="small muted">${money(saved)} de ${money(target)}</p>
+    <div class="progress"><div style="width:${percent}%"></div></div>
+    <p class="small">${percent.toFixed(0)}% concluído</p>
+    <input class="field" type="number" min="0.01" step="0.01"
+     placeholder="Adicionar valor" id="goal-add-${g.id}">
+    <div class="goal-actions">
+     <button class="btn" data-add-goal="${g.id}">Adicionar</button>
+     <button class="delete" data-delete-goal="${g.id}">Excluir meta</button>
+    </div>
+   </div>
+  `;
+ }).join('') || '<p class="muted">Você ainda não criou metas.</p>';
+}
+
+async function loadProfile(){
+ if(!user) return;
+
+ const metadata = user.user_metadata || {};
+ $('profileName').value = metadata.display_name || '';
+ $('profileEmail').value = user.email || '';
+
+ const avatar = metadata.avatar_url || '';
+ if(avatar){
+  $('profilePhoto').src = avatar;
+  $('profilePhoto').style.display = 'block';
+ }else{
+  $('profilePhoto').removeAttribute('src');
+  $('profilePhoto').style.display = 'none';
+ }
+}
+
+$('photoFile').onchange = ()=>{
+ const file = $('photoFile').files[0];
+ if(file){
+  $('profilePhoto').src = URL.createObjectURL(file);
+  $('profilePhoto').style.display = 'block';
+ }
+};
+
+$('saveProfile').onclick = async ()=>{
+ if(!user || !sb) return;
+
+ const name = $('profileName').value.trim();
+ const file = $('photoFile').files[0];
+ let avatar = user.user_metadata?.avatar_url || '';
+
+ setMessage('profileMsg','Salvando...');
+
+ if(file){
+  if(!file.type.startsWith('image/')){
+   setMessage('profileMsg','Escolha uma imagem válida.');
+   return;
+  }
+
+  const path = user.id+'/avatar';
+  const {error:uploadError} = await sb.storage
+   .from('profile-photos')
+   .upload(path,file,{upsert:true,contentType:file.type});
+
+  if(uploadError){
+   setMessage('profileMsg','Erro ao enviar foto: '+uploadError.message);
+   return;
+  }
+
+  const {data} = sb.storage.from('profile-photos').getPublicUrl(path);
+  avatar = data.publicUrl;
+ }
+
+ const {error} = await sb.auth.updateUser({
+  data:{display_name:name,avatar_url:avatar}
+ });
+
+ if(error){
+  setMessage('profileMsg','Erro: '+error.message);
+  return;
+ }
+
+ const {data} = await sb.auth.getUser();
+ user = data.user;
+ $('photoFile').value = '';
+ await loadProfile();
+ setMessage('profileMsg','Perfil salvo com sucesso!');
+};
+
+$('goalForm').onsubmit = async e=>{
+ e.preventDefault();
+ if(!user || !sb) return;
+
+ const name = $('goalName').value.trim();
+ const target = Number($('goalTarget').value);
+
+ if(!name || target<=0) return;
+
+ const {error} = await sb.from('goals').insert({
+  user_id:user.id,
+  name,
+  target_amount:target,
+  saved_amount:0,
+  target_date:$('goalDate').value || null
+ });
+
+ if(error){setMessage('goalMsg',error.message);return;}
+
+ $('goalForm').reset();
+ setMessage('goalMsg','Meta criada!');
+ await loadGoals();
+};
+
+$('goalsList').onclick = async e=>{
+ const addButton = e.target.closest('[data-add-goal]');
+ const deleteButton = e.target.closest('[data-delete-goal]');
+
+ if(addButton){
+  const id = addButton.dataset.addGoal;
+  const input = $('goal-add-'+id);
+  const amount = Number(input.value);
+  const goal = goals.find(g=>String(g.id)===String(id));
+
+  if(!goal || amount<=0) return;
+
+  const {error} = await sb.from('goals')
+   .update({saved_amount:Number(goal.saved_amount)+amount})
+   .eq('id',id)
+   .eq('user_id',user.id);
+
+  if(error){setMessage('goalMsg',error.message);return;}
+  await loadGoals();
+ }
+
+ if(deleteButton){
+  if(!confirm('Excluir esta meta?')) return;
+
+  const {error} = await sb.from('goals')
+   .delete()
+   .eq('id',deleteButton.dataset.deleteGoal)
+   .eq('user_id',user.id);
+
+  if(error){setMessage('goalMsg',error.message);return;}
+  await loadGoals();
+ }
+};
+
+$('transactions').onclick = async e=>{
+ const button = e.target.closest('[data-delete]');
+ if(!button) return;
+ if(!confirm('Excluir esta movimentação?')) return;
+
+ const {error} = await sb.from('transactions')
+  .delete()
+  .eq('id',button.dataset.delete)
+  .eq('user_id',user.id);
+
+ if(error){sh
