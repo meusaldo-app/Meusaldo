@@ -770,5 +770,13 @@ $('date').value = now.toISOString().slice(0,10);
 
 start();
 </script>
-</body>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('MeuSaldo PWA ativado!'))
+      .catch(error => console.error('Erro PWA:', error));
+  });
+}
+</script></body>
 </html>
